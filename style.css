@@ -1,0 +1,207 @@
+/* Fondo general */
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Contenedor */
+.container {
+  text-align: center;
+}
+
+/* Marco principal */
+.marco {
+  position: relative;
+  display: inline-block;
+  border: 6px solid gold;
+  border-radius: 12px;
+  background: #111;
+  padding: 40px 60px;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Fondo */
+.marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+  z-index: 0;
+}
+
+/* Nombre principal */
+/* Nombre con fondo de imagen y brillo fuerte */
+#nombre {
+  position: relative;
+  font-size: 150px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  background-image: url("imagenes/fondo.jpeg");
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  z-index: 2;
+
+  /* ✨ Brillo y contraste potenciado */
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.8))
+          drop-shadow(0 0 25px rgba(255,215,0,0.6))
+          drop-shadow(0 0 35px rgba(255,215,0,0.5));
+}
+
+/* Letras grandes decorativas detrás */
+.decorativo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  opacity: 0.15;
+}
+
+.letras-u {
+  font-size: 200px;
+  color: gold;
+  letter-spacing: 20px;
+}
+
+/* Iconos dorados */
+.icono {
+  font-size: 40px;
+  color: gold;
+  margin: 10px;
+}
+
+/* Efecto de borde dorado */
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 215, 0, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 1);
+  z-index: 3;
+}
+
+/* 🎵 Botón flotante */
+.btn-audio {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: rgba(255, 215, 0, 0.1); /* toque dorado transparente */
+  border: 2px solid rgba(255, 215, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  font-size: 30px;
+  color: gold; /* 🎵 Icono dorado */
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+/* Hover: más brillo */
+.btn-audio:hover {
+  transform: scale(1.1);
+  color: #ffeb80; /* dorado más claro */
+  box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+}
+
+/* ✨ Estado activo (cuando el audio está sonando) */
+.btn-audio.active {
+  animation: brilloOro 1.5s infinite alternate;
+  color: #fff6b0;
+  box-shadow: 0 0 45px rgba(255, 215, 0, 1);
+}
+
+@keyframes brilloOro {
+  from {
+    color: gold;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+  }
+  to {
+    color: #fff6b0;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 1);
+  }
+}
+
+/* Responsivo: botón más pequeño */
+@media (max-width: 600px) {
+  .btn-audio {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+✅ Resultado:
+
+
+/* 🌐 RESPONSIVE DESIGN */
+
+/* 901px */
+@media (max-width: 901px) {
+  #nombre {
+    font-size: 120px;
+  }
+  .letras-u {
+    font-size: 160px;
+  }
+}
+
+/* 900px */
+@media (max-width: 900px) {
+  #nombre {
+    font-size: 110px;
+  }
+  .letras-u {
+    font-size: 140px;
+  }
+}
+
+/* 780px */
+@media (max-width: 780px) {
+  #nombre {
+    font-size: 90px;
+  }
+  .letras-u {
+    font-size: 120px;
+  }
+  .marco {
+    padding: 25px 40px;
+  }
+}
+
+/* 400px */
+@media (max-width: 400px) {
+  #nombre {
+    font-size: 60px;
+  }
+  .letras-u {
+    font-size: 90px;
+  }
+  .icono {
+    font-size: 25px;
+  }
+  .marco {
+    padding: 20px 25px;
+  }
+}
